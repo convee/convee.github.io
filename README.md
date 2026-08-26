@@ -8,6 +8,8 @@ The homepage reads the public GitHub repositories API in the browser and lists e
 
 The current known project list is embedded in the HTML and JavaScript as a resilient fallback for visitors whose GitHub API request is unavailable or rate-limited.
 
+Pushes to `master` are published by the GitHub Pages workflow in `.github/workflows/pages.yml`.
+
 ## Local preview
 
 ```sh
