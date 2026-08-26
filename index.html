@@ -1,113 +1,112 @@
-<!DOCTYPE html>
-<html lang="en-us">
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#101713" media="(prefers-color-scheme: dark)">
+    <meta name="description" content="Convee 的项目、实验与持续更新中的作品。">
+    <title>Convee — Projects</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#projects">跳到项目列表</a>
 
-<head>
-	<meta name="generator" content="Hugo 0.80.0-DEV" />
-  <meta http-equiv="content-type" content="text/html; charset=utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-<title> 后端笔记 &middot; 后端笔记 </title>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Convee 首页">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M25 10.5A11 11 0 1 0 25 21.5"/>
+          <path d="m19 12 5 4-5 4"/>
+        </svg>
+        <span>CONVEE</span>
+      </a>
+      <a class="header-link" href="https://github.com/convee" rel="me">
+        GitHub
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M5 15 15 5M7 5h8v8"/>
+        </svg>
+      </a>
+    </header>
 
-
-<link rel="stylesheet" href="https://convee.github.io/css/slim.css">
-<link rel="stylesheet" href="https://convee.github.io/css/highlight.min.css">
-<link href='https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,700|Source+Code+Pro' rel='stylesheet' type='text/css'>
-
-<link rel="apple-touch-icon-precomposed" sizes="144x144" href="/apple-touch-icon-144-precomposed.png">
-<link rel="shortcut icon" href="/favicon.ico">
-
-
-<link rel="alternate" type="application/rss+xml" href="https://convee.github.io/index.xml" title="后端笔记" />
-
-</head>
-
-<body>
-  <div class="container">
-    <div class="header">
-  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
-  </script>
-  <h1 class="site-title"><a href="https://convee.github.io/">后端笔记</a></h1>
-  <p class="site-tagline">backend notes</p>
-  <div class="nav">
-    <a class="nav-btn" href="#">
-      <span class="ci ci-burger"></span>
-    </a>
-    <ul class="nav-list">
-       
-	  <li class="spacer">&ac;</li>
-
-      <li><a href="https://github.com/convee">Github</a></li>  
-    </ul>
-  </div>
-</div>
-    <div class="content">
-      <div class="posts">
-         
-        <div class="post">
-          <h2 class="post-title"><a href="https://convee.github.io/post/algorithm/">算法思维</a></h2>
-          <span class="post-date">Dec 13, 2020</span>
-		  
-			<span class="post-tags">
-		  	
-			          #<a href="https://convee.github.io/tags/%E7%AE%97%E6%B3%95">算法</a>&nbsp;
-		  	
-		    </span>
-		  
-		  
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Projects / Experiments / Notes</p>
+          <h1 id="page-title">把想法做成<br><em>可以打开</em><br>的东西。</h1>
         </div>
-        
-        <div class="post">
-          <h2 class="post-title"><a href="https://convee.github.io/post/go/"></a></h2>
-          <span class="post-date">Jan 1, 0001</span>
-		  
-		  
+        <div class="hero-note">
+          <span class="live-mark" aria-hidden="true"></span>
+          <p>这里收集正在运行的项目与小实验。目录直接同步自 GitHub Pages。</p>
         </div>
-        
-        <div class="post">
-          <h2 class="post-title"><a href="https://convee.github.io/post/linux/io/"></a></h2>
-          <span class="post-date">Jan 1, 0001</span>
-		  
-		  
+      </section>
+
+      <section class="project-section" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-index">01</p>
+            <h2 id="projects-title">正在运行</h2>
+          </div>
+          <p class="sync-status" id="sync-status" aria-live="polite">
+            <span aria-hidden="true"></span>
+            正在同步 GitHub Pages…
+          </p>
         </div>
-        
-        <div class="post">
-          <h2 class="post-title"><a href="https://convee.github.io/post/mysql/"></a></h2>
-          <span class="post-date">Jan 1, 0001</span>
-		  
-		  
+
+        <div class="project-grid" id="project-list" aria-busy="true">
+          <article class="project-card">
+            <div class="card-topline">
+              <span class="project-number">01</span>
+              <span class="project-language">Python</span>
+            </div>
+            <h3><a class="project-link" href="/daily-content-archive/">daily-content-archive</a></h3>
+            <p class="project-description">Cross-platform daily content archive with continuous, source-traceable collection</p>
+            <div class="card-footer">
+              <time datetime="2026-08-26">2026年8月</time>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="card-topline">
+              <span class="project-number">02</span>
+              <span class="project-language">HTML</span>
+            </div>
+            <h3><a class="project-link" href="/kids-games/">kids-games</a></h3>
+            <p class="project-description">给 7 岁小朋友做的 H5 小游戏合集：6 个单文件零依赖游戏，浏览器直接玩</p>
+            <div class="card-footer">
+              <time datetime="2026-08-19">2026年8月</time>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </div>
+          </article>
         </div>
-        
-        <div class="post">
-          <h2 class="post-title"><a href="https://convee.github.io/post/php/"></a></h2>
-          <span class="post-date">Jan 1, 0001</span>
-		  
-		  
+
+        <noscript>
+          <p class="notice">JavaScript 已关闭，当前显示的是最近一次确认的项目目录。</p>
+        </noscript>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built in public.</p>
+      <p>Shanghai <span aria-hidden="true">·</span> <span id="current-year">2026</span></p>
+    </footer>
+
+    <template id="project-template">
+      <article class="project-card">
+        <div class="card-topline">
+          <span class="project-number"></span>
+          <span class="project-language"></span>
         </div>
-        
-      </div>
-      <div class="pagination">
-   
-</div>
-    </div>
-    <div class="footer">
-  
-  <p>Copyright Me 2020.</p>
-  
-</div>
-
-  </div>
-  <script src="https://convee.github.io/js/slim.js"></script>
-  <script>
-(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-ga('create', 'convee', 'auto');
-ga('send', 'pageview');
-
-</script>
-
-
-</body>
-
+        <h3><a class="project-link"></a></h3>
+        <p class="project-description"></p>
+        <div class="card-footer">
+          <time></time>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </div>
+      </article>
+    </template>
+  </body>
 </html>

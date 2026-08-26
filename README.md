@@ -1,0 +1,17 @@
+# convee.github.io
+
+The project index for [convee.github.io](https://convee.github.io/).
+
+## Automatic project discovery
+
+The homepage reads the public GitHub repositories API in the browser and lists every repository owned by `convee` whose `has_pages` field is `true`. The root repository itself is excluded, so each card points to its conventional project site at `/<repository>/`.
+
+The current known project list is embedded in the HTML and JavaScript as a resilient fallback for visitors whose GitHub API request is unavailable or rate-limited.
+
+## Local preview
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000/`.
