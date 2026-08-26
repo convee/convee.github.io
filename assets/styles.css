@@ -54,6 +54,7 @@ body {
 
 a {
   color: inherit;
+  touch-action: manipulation;
 }
 
 a:focus-visible {
@@ -101,6 +102,12 @@ main,
   align-items: center;
   gap: 0.65rem;
   text-decoration: none;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
 }
 
 .brand {
@@ -205,7 +212,7 @@ h1 em {
 }
 
 .hero-note p {
-  margin-bottom: 0;
+  margin-bottom: 1rem;
 }
 
 .live-mark {
@@ -217,6 +224,33 @@ h1 em {
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.jump-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.jump-link svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+  transition: transform 180ms ease-out;
+}
+
+.jump-link:hover svg,
+.jump-link:focus-visible svg {
+  transform: translateY(0.2rem);
 }
 
 .project-section {
@@ -254,21 +288,22 @@ h1 em {
   font-size: 0.78rem;
 }
 
-.sync-status span {
+.sync-status > span:first-child {
   width: 0.45rem;
   height: 0.45rem;
+  flex: 0 0 auto;
   border: 1px solid currentColor;
   border-radius: 50%;
   animation: pulse 1.2s ease-in-out infinite;
 }
 
-.sync-status[data-state="ready"] span {
+.sync-status[data-state="ready"] > span:first-child {
   border: 0;
   background: var(--focus);
   animation: none;
 }
 
-.sync-status[data-state="fallback"] span {
+.sync-status[data-state="fallback"] > span:first-child {
   border: 0;
   background: var(--accent);
   animation: none;
@@ -286,7 +321,7 @@ h1 em {
 .project-card {
   position: relative;
   display: flex;
-  min-height: 11.5rem;
+  min-height: 16.5rem;
   flex-direction: column;
   padding: clamp(1.15rem, 2.25vw, 1.75rem);
   background: var(--surface);
@@ -302,22 +337,40 @@ h1 em {
   grid-column: 1 / -1;
 }
 
-.card-topline,
-.card-footer {
+.card-topline {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
 }
 
 .card-topline {
   color: var(--muted);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 750;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.project-card h3 {
+.project-repository {
+  overflow-wrap: anywhere;
+}
+
+.project-status {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.project-status span {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--focus);
+}
+
+.project-title {
   margin: clamp(1.35rem, 2.5vw, 2rem) 0 0.6rem;
   font-family: var(--display);
   font-size: clamp(1.5rem, 2.6vw, 2.2rem);
@@ -327,54 +380,81 @@ h1 em {
   overflow-wrap: anywhere;
 }
 
-.project-link {
-  text-decoration-thickness: 1px;
-  text-decoration-color: transparent;
-  text-underline-offset: 0.15em;
-  transition: color 180ms ease-out, text-decoration-color 180ms ease-out;
-}
-
-.project-link::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-}
-
-.project-link:hover,
-.project-link:focus-visible {
-  color: var(--accent-ink);
-  text-decoration-color: currentColor;
-}
-
 .project-description {
-  max-width: 48ch;
-  margin-bottom: 1.25rem;
+  max-width: 52ch;
+  margin-bottom: 1rem;
   color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.42;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
-.card-footer {
+.project-updated {
   margin-top: auto;
-  padding-top: 0.8rem;
+  margin-bottom: 0.75rem;
+  padding-top: 0.75rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.76rem;
 }
 
-.card-footer svg {
-  width: 1.4rem;
-  height: 1.4rem;
+.card-actions {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.project-action {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--ink);
+  font-size: 0.82rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.project-action-primary {
+  background: var(--ink);
+  color: var(--background);
+}
+
+.project-action-secondary {
+  background: transparent;
+  color: var(--ink);
+}
+
+.project-action-primary:hover,
+.project-action-primary:focus-visible {
+  border-color: var(--accent-ink);
+  background: var(--accent-ink);
+}
+
+.project-action-secondary:hover,
+.project-action-secondary:focus-visible {
+  background: var(--ink);
+  color: var(--background);
+}
+
+.project-action svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: 0 0 auto;
   fill: none;
-  stroke: var(--ink);
+  stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 1.5;
+  stroke-width: 1.6;
   transition: transform 180ms ease-out;
 }
 
-.project-card:hover .card-footer svg,
-.project-card:focus-within .card-footer svg {
+.project-action:hover svg,
+.project-action:focus-visible svg {
   transform: translateX(0.3rem);
 }
 
@@ -445,7 +525,7 @@ h1 em {
   }
 
   .project-card {
-    min-height: 12rem;
+    min-height: 19rem;
   }
 
   .site-footer {

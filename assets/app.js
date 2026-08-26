@@ -5,14 +5,18 @@ const API_URL = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&
 const fallbackProjects = [
   {
     name: "daily-content-archive",
-    description: "Cross-platform daily content archive with continuous, source-traceable collection",
-    language: "Python",
+    title: "AI 与科技每日归档",
+    description: "连续收集 Hacker News、X / Twitter、Reddit 与 Product Hunt 的帖子和高价值评论，并保留可追溯来源。",
+    html_url: "https://github.com/convee/daily-content-archive",
+    pushed_at: "2026-08-26T15:23:40Z",
     updated_at: "2026-08-26T13:11:47Z",
   },
   {
     name: "kids-games",
+    title: "小小游戏乐园",
     description: "给 7 岁小朋友做的 H5 小游戏合集：6 个单文件零依赖游戏，浏览器直接玩",
-    language: "HTML",
+    html_url: "https://github.com/convee/kids-games",
+    pushed_at: "2026-08-10T06:05:06Z",
     updated_at: "2026-08-19T11:41:53Z",
   },
 ];
@@ -20,38 +24,76 @@ const fallbackProjects = [
 const projectList = document.querySelector("#project-list");
 const projectTemplate = document.querySelector("#project-template");
 const syncStatus = document.querySelector("#sync-status");
+const syncStatusText = document.querySelector("#sync-status-text");
 const currentYear = document.querySelector("#current-year");
+const projectCountLabels = document.querySelectorAll("[data-project-count]");
 
 const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
   year: "numeric",
-  month: "short",
+  month: "2-digit",
+  day: "2-digit",
 });
 
 function projectPath(name) {
   return `/${encodeURIComponent(name)}/`;
 }
 
-function createProjectCard(project, index) {
-  const fragment = projectTemplate.content.cloneNode(true);
-  const card = fragment.querySelector(".project-card");
-  const link = fragment.querySelector(".project-link");
-  const time = fragment.querySelector("time");
-  const updatedAt = new Date(project.updated_at);
+function publishedTitle(rawTitle, fallback) {
+  const title = rawTitle?.split(/\s+[·|—–]\s+/u)[0]?.trim();
+  return title || fallback;
+}
 
-  fragment.querySelector(".project-number").textContent = String(index + 1).padStart(2, "0");
-  fragment.querySelector(".project-language").textContent = project.language || "Web";
+async function enrichPublishedMetadata(project) {
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 2500);
+
+  try {
+    const response = await fetch(projectPath(project.name), {
+      headers: { Accept: "text/html" },
+      signal: controller.signal,
+    });
+
+    if (!response.ok) return project;
+
+    const documentText = await response.text();
+    const publishedDocument = new DOMParser().parseFromString(documentText, "text/html");
+    const description = publishedDocument.querySelector('meta[name="description"]')?.content?.trim();
+
+    return {
+      ...project,
+      title: publishedTitle(publishedDocument.title, project.name),
+      description: description || project.description,
+    };
+  } catch {
+    return project;
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
+}
+
+function createProjectCard(project) {
+  const fragment = projectTemplate.content.cloneNode(true);
+  const primaryAction = fragment.querySelector(".project-action-primary");
+  const sourceAction = fragment.querySelector(".project-action-secondary");
+  const time = fragment.querySelector("time");
+  const updatedAt = new Date(project.pushed_at || project.updated_at);
+
+  fragment.querySelector(".project-repository").textContent = project.name;
+  fragment.querySelector(".project-title").textContent = project.title || project.name;
   fragment.querySelector(".project-description").textContent = project.description || "A project published with GitHub Pages.";
-  link.textContent = project.name;
-  link.href = projectPath(project.name);
-  link.setAttribute("aria-label", `打开 ${project.name} 项目`);
+  primaryAction.href = projectPath(project.name);
+  primaryAction.setAttribute("aria-label", `打开 ${project.title || project.name}`);
+  sourceAction.href = project.html_url;
+  sourceAction.setAttribute("aria-label", `查看 ${project.title || project.name} 源码（新窗口）`);
   time.dateTime = Number.isNaN(updatedAt.getTime()) ? "" : updatedAt.toISOString().slice(0, 10);
-  time.textContent = Number.isNaN(updatedAt.getTime()) ? "持续更新" : dateFormatter.format(updatedAt);
-  card.style.setProperty("--card-index", index);
+  time.textContent = Number.isNaN(updatedAt.getTime()) ? "持续更新" : dateFormatter.format(updatedAt).replaceAll("/", ".");
 
   return fragment;
 }
 
 function renderProjects(projects) {
+  projectCountLabels.forEach((label) => { label.textContent = projects.length; });
+
   if (!projects.length) {
     const emptyState = document.createElement("p");
     emptyState.className = "empty-state";
@@ -68,7 +110,7 @@ function renderProjects(projects) {
 
 function setStatus(state, message) {
   syncStatus.dataset.state = state;
-  syncStatus.lastChild.textContent = ` ${message}`;
+  syncStatusText.textContent = message;
 }
 
 async function discoverProjects() {
@@ -86,15 +128,16 @@ async function discoverProjects() {
     }
 
     const repositories = await response.json();
-    const projects = repositories
+    const discoveredProjects = repositories
       .filter((repository) => repository.has_pages && repository.name !== ROOT_REPOSITORY)
-      .sort((left, right) => new Date(right.updated_at) - new Date(left.updated_at));
+      .sort((left, right) => new Date(right.pushed_at || right.updated_at) - new Date(left.pushed_at || left.updated_at));
+    const projects = await Promise.all(discoveredProjects.map(enrichPublishedMetadata));
 
     renderProjects(projects);
-    setStatus("ready", `${projects.length} 个项目 · 已从 GitHub 同步`);
+    setStatus("ready", `${projects.length} 个项目 · 目录自动更新`);
   } catch (error) {
     renderProjects(fallbackProjects);
-    setStatus("fallback", `${fallbackProjects.length} 个项目 · 当前显示已知目录`);
+    setStatus("fallback", `${fallbackProjects.length} 个项目 · 当前显示离线目录`);
     console.warn("Project discovery fell back to the embedded directory.", error);
   } finally {
     window.clearTimeout(timeoutId);

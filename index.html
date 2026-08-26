@@ -9,8 +9,8 @@
     <meta name="description" content="Convee 的项目、实验与持续更新中的作品。">
     <title>Convee — Projects</title>
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/styles.css?v=20260826-compact-2">
-    <script src="/assets/app.js" defer></script>
+    <link rel="stylesheet" href="/assets/styles.css?v=20260827-ux">
+    <script src="/assets/app.js?v=20260827-ux" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#projects">跳到项目列表</a>
@@ -23,23 +23,30 @@
         </svg>
         <span>CONVEE</span>
       </a>
-      <a class="header-link" href="https://github.com/convee" rel="me">
-        GitHub
-        <svg viewBox="0 0 20 20" aria-hidden="true">
-          <path d="M5 15 15 5M7 5h8v8"/>
-        </svg>
-      </a>
+      <nav class="header-nav" aria-label="主导航">
+        <a class="header-link" href="#projects">项目</a>
+        <a class="header-link" href="https://github.com/convee" rel="me">
+          GitHub
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5 15 15 5M7 5h8v8"/>
+          </svg>
+        </a>
+      </nav>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
-          <p class="eyebrow">Projects / Experiments / Notes</p>
+          <p class="eyebrow">柚子吧 / Independent Builder</p>
           <h1 id="page-title">把想法做成<br><em>可以打开</em><br>的东西。</h1>
         </div>
         <div class="hero-note">
           <span class="live-mark" aria-hidden="true"></span>
-          <p>这里收集正在运行的项目与小实验。目录直接同步自 GitHub Pages。</p>
+          <p>这里收集我正在运行的工具、内容实验和小作品。每一个都可以直接体验。</p>
+          <a class="jump-link" href="#projects">
+            浏览 <span data-project-count>2</span> 个项目
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12m-5-5 5 5 5-5"/></svg>
+          </a>
         </div>
       </section>
 
@@ -47,38 +54,52 @@
         <div class="section-heading">
           <div>
             <p class="section-index">01</p>
-            <h2 id="projects-title">正在运行</h2>
+            <h2 id="projects-title">公开项目</h2>
           </div>
           <p class="sync-status" id="sync-status" aria-live="polite">
             <span aria-hidden="true"></span>
-            正在同步 GitHub Pages…
+            <span id="sync-status-text">正在更新项目目录…</span>
           </p>
         </div>
 
         <div class="project-grid" id="project-list" aria-busy="true">
           <article class="project-card">
             <div class="card-topline">
-              <span class="project-number">01</span>
-              <span class="project-language">Python</span>
+              <span class="project-repository">daily-content-archive</span>
+              <span class="project-status"><span aria-hidden="true"></span>在线</span>
             </div>
-            <h3><a class="project-link" href="/daily-content-archive/">daily-content-archive</a></h3>
-            <p class="project-description">Cross-platform daily content archive with continuous, source-traceable collection</p>
-            <div class="card-footer">
-              <time datetime="2026-08-26">2026年8月</time>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            <h3 class="project-title">AI 与科技每日归档</h3>
+            <p class="project-description">连续收集 Hacker News、X / Twitter、Reddit 与 Product Hunt 的帖子和高价值评论，并保留可追溯来源。</p>
+            <p class="project-updated">更新于 <time datetime="2026-08-26">2026.08.26</time></p>
+            <div class="card-actions">
+              <a class="project-action project-action-primary" href="/daily-content-archive/">
+                打开项目
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+              </a>
+              <a class="project-action project-action-secondary" href="https://github.com/convee/daily-content-archive" target="_blank" rel="noopener noreferrer">
+                查看源码
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
+              </a>
             </div>
           </article>
 
           <article class="project-card">
             <div class="card-topline">
-              <span class="project-number">02</span>
-              <span class="project-language">HTML</span>
+              <span class="project-repository">kids-games</span>
+              <span class="project-status"><span aria-hidden="true"></span>在线</span>
             </div>
-            <h3><a class="project-link" href="/kids-games/">kids-games</a></h3>
+            <h3 class="project-title">小小游戏乐园</h3>
             <p class="project-description">给 7 岁小朋友做的 H5 小游戏合集：6 个单文件零依赖游戏，浏览器直接玩</p>
-            <div class="card-footer">
-              <time datetime="2026-08-19">2026年8月</time>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            <p class="project-updated">更新于 <time datetime="2026-08-10">2026.08.10</time></p>
+            <div class="card-actions">
+              <a class="project-action project-action-primary" href="/kids-games/">
+                打开项目
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+              </a>
+              <a class="project-action project-action-secondary" href="https://github.com/convee/kids-games" target="_blank" rel="noopener noreferrer">
+                查看源码
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
+              </a>
             </div>
           </article>
         </div>
@@ -97,14 +118,21 @@
     <template id="project-template">
       <article class="project-card">
         <div class="card-topline">
-          <span class="project-number"></span>
-          <span class="project-language"></span>
+          <span class="project-repository"></span>
+          <span class="project-status"><span aria-hidden="true"></span>在线</span>
         </div>
-        <h3><a class="project-link"></a></h3>
+        <h3 class="project-title"></h3>
         <p class="project-description"></p>
-        <div class="card-footer">
-          <time></time>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        <p class="project-updated">更新于 <time></time></p>
+        <div class="card-actions">
+          <a class="project-action project-action-primary">
+            打开项目
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+          </a>
+          <a class="project-action project-action-secondary" target="_blank" rel="noopener noreferrer">
+            查看源码
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
+          </a>
         </div>
       </article>
     </template>
