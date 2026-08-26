@@ -7,6 +7,7 @@ const fallbackProjects = [
     name: "daily-content-archive",
     title: "AI 与科技每日归档",
     description: "连续收集 Hacker News、X / Twitter、Reddit 与 Product Hunt 的帖子和高价值评论，并保留可追溯来源。",
+    curated: true,
     html_url: "https://github.com/convee/daily-content-archive",
     pushed_at: "2026-08-26T15:23:40Z",
     updated_at: "2026-08-26T13:11:47Z",
@@ -15,6 +16,7 @@ const fallbackProjects = [
     name: "kids-games",
     title: "小小游戏乐园",
     description: "给 7 岁小朋友做的 H5 小游戏合集：6 个单文件零依赖游戏，浏览器直接玩",
+    curated: true,
     html_url: "https://github.com/convee/kids-games",
     pushed_at: "2026-08-10T06:05:06Z",
     updated_at: "2026-08-19T11:41:53Z",
@@ -27,6 +29,7 @@ const syncStatus = document.querySelector("#sync-status");
 const syncStatusText = document.querySelector("#sync-status-text");
 const currentYear = document.querySelector("#current-year");
 const projectCountLabels = document.querySelectorAll("[data-project-count]");
+const structuredData = document.querySelector("#structured-data");
 
 const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
   year: "numeric",
@@ -44,6 +47,8 @@ function publishedTitle(rawTitle, fallback) {
 }
 
 async function enrichPublishedMetadata(project) {
+  if (project.curated) return project;
+
   const controller = new AbortController();
   const timeoutId = window.setTimeout(() => controller.abort(), 2500);
 
@@ -91,8 +96,51 @@ function createProjectCard(project) {
   return fragment;
 }
 
+function updateStructuredData(projects) {
+  if (!structuredData) return;
+
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://convee.github.io/#website",
+        url: "https://convee.github.io/",
+        name: "Convee",
+        alternateName: "柚子吧",
+        description: "柚子吧（Convee）的公开项目集，收录可直接体验的工具、内容实验与独立作品。",
+        inLanguage: "zh-CN",
+        publisher: { "@id": "https://convee.github.io/#creator" },
+      },
+      {
+        "@type": "Person",
+        "@id": "https://convee.github.io/#creator",
+        name: "柚子吧",
+        alternateName: "Convee",
+        url: "https://convee.github.io/",
+        sameAs: ["https://github.com/convee"],
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://convee.github.io/#projects",
+        name: "Convee 公开项目",
+        numberOfItems: projects.length,
+        itemListElement: projects.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          url: new URL(projectPath(project.name), window.location.origin).href,
+          name: project.title || project.name,
+        })),
+      },
+    ],
+  };
+
+  structuredData.textContent = JSON.stringify(graph);
+}
+
 function renderProjects(projects) {
   projectCountLabels.forEach((label) => { label.textContent = projects.length; });
+  updateStructuredData(projects);
 
   if (!projects.length) {
     const emptyState = document.createElement("p");
@@ -130,6 +178,13 @@ async function discoverProjects() {
     const repositories = await response.json();
     const discoveredProjects = repositories
       .filter((repository) => repository.has_pages && repository.name !== ROOT_REPOSITORY)
+      .map((repository) => ({
+        ...repository,
+        ...fallbackProjects.find((project) => project.name === repository.name),
+        html_url: repository.html_url,
+        pushed_at: repository.pushed_at,
+        updated_at: repository.updated_at,
+      }))
       .sort((left, right) => new Date(right.pushed_at || right.updated_at) - new Date(left.pushed_at || left.updated_at));
     const projects = await Promise.all(discoveredProjects.map(enrichPublishedMetadata));
 
