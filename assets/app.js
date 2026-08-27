@@ -135,7 +135,18 @@ function updateStructuredData(projects) {
         alternateName: "柚子吧",
         description: "柚子吧（Convee）的公开项目集，收录可直接体验的工具、内容实验与独立作品。",
         inLanguage: "zh-CN",
+        isAccessibleForFree: true,
+        image: { "@id": "https://convee.cn/#primaryimage" },
         publisher: { "@id": "https://convee.cn/#creator" },
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://convee.cn/#primaryimage",
+        url: "https://convee.cn/assets/og-image.png",
+        contentUrl: "https://convee.cn/assets/og-image.png",
+        width: 1200,
+        height: 630,
+        caption: "Convee — Build in Public 项目集",
       },
       {
         "@type": "Person",

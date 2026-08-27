@@ -17,9 +17,11 @@ The checked-in `CNAME` file keeps the custom domain attached to every deployment
 
 ## Search discovery
 
-The homepage includes a canonical URL, social metadata, and JSON-LD for the site, creator, and current project list. The custom 404 page is excluded from indexing.
+The homepage includes a canonical URL, large-image Open Graph and Twitter metadata, stable favicon assets, and JSON-LD for the site, creator, primary image, and current project list. The custom 404 page is excluded from indexing.
 
 Each deployment runs `scripts/generate-seo.mjs` to regenerate `sitemap.xml` and `robots.txt` from the current public Pages-enabled repositories. Checked-in copies remain available if the GitHub API is temporarily unavailable during deployment.
+
+Run `node --test tests/seo.test.mjs` before publishing SEO changes.
 
 ## Local preview
 
