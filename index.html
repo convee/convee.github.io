@@ -32,7 +32,7 @@
     <meta name="twitter:description" content="柚子吧（Convee）的公开项目集：可直接体验的 AI 工具、内容实验与独立作品。">
     <meta name="twitter:image" content="https://convee.cn/assets/og-image.png">
     <meta name="twitter:image:alt" content="Convee — Build in Public 项目集">
-    <link rel="stylesheet" href="/assets/styles.css?v=20260827-ux">
+    <link rel="stylesheet" href="/assets/styles.css?v=20260827-ux2">
     <script id="structured-data" type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -95,7 +95,7 @@
         ]
       }
     </script>
-    <script src="/assets/app.js?v=20260827-seo2" defer></script>
+    <script src="/assets/app.js?v=20260827-ux2" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#projects">跳到项目列表</a>
@@ -127,7 +127,7 @@
         </div>
         <div class="hero-note">
           <span class="live-mark" aria-hidden="true"></span>
-          <p>这里收集我正在运行的工具、内容实验和小作品。可以直接体验，也可以查看源码。</p>
+          <p>3 个持续更新的公开项目，涵盖 AI 内容归档、儿童浏览器游戏与 Go 博客系统。可以直接体验，也可以查看源码。</p>
           <a class="jump-link" href="#projects">
             浏览 <span data-project-count>3</span> 个项目
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12m-5-5 5 5 5-5"/></svg>
@@ -139,11 +139,11 @@
         <div class="section-heading">
           <div>
             <p class="section-index">01</p>
-            <h2 id="projects-title">公开项目</h2>
+            <h2 id="projects-title">项目目录</h2>
           </div>
           <p class="sync-status" id="sync-status" aria-live="polite">
             <span aria-hidden="true"></span>
-            <span id="sync-status-text">正在更新项目目录…</span>
+            <span id="sync-status-text">3 个项目 · 正在检查更新</span>
           </p>
         </div>
 
@@ -151,18 +151,21 @@
           <article class="project-card">
             <div class="card-topline">
               <span class="project-repository">daily-content-archive</span>
-              <span class="project-status"><span aria-hidden="true"></span>在线</span>
+              <span class="project-status" data-kind="live"><span aria-hidden="true"></span>在线</span>
             </div>
             <h3 class="project-title">AI 与科技每日归档</h3>
             <p class="project-description">连续收集 Hacker News、X / Twitter、Reddit 与 Product Hunt 的帖子和高价值评论，并保留可追溯来源。</p>
+            <ul class="project-tags" aria-label="技术与特性">
+              <li>AI</li><li>内容归档</li><li>每日更新</li>
+            </ul>
             <p class="project-updated">更新于 <time datetime="2026-08-26">2026.08.26</time></p>
             <div class="card-actions">
               <a class="project-action project-action-primary" href="/daily-content-archive/">
-                打开项目
+                浏览每日归档
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
               </a>
               <a class="project-action project-action-secondary" href="https://github.com/convee/daily-content-archive" target="_blank" rel="noopener noreferrer">
-                查看源码
+                GitHub 源码
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
               </a>
             </div>
@@ -171,18 +174,21 @@
           <article class="project-card">
             <div class="card-topline">
               <span class="project-repository">kids-games</span>
-              <span class="project-status"><span aria-hidden="true"></span>在线</span>
+              <span class="project-status" data-kind="live"><span aria-hidden="true"></span>在线</span>
             </div>
             <h3 class="project-title">小小游戏乐园</h3>
             <p class="project-description">给 7 岁小朋友做的 H5 小游戏合集：6 个单文件零依赖游戏，浏览器直接玩</p>
+            <ul class="project-tags" aria-label="技术与特性">
+              <li>H5</li><li>零依赖</li><li>亲子</li>
+            </ul>
             <p class="project-updated">更新于 <time datetime="2026-08-10">2026.08.10</time></p>
             <div class="card-actions">
               <a class="project-action project-action-primary" href="/kids-games/">
-                打开项目
+                开始玩
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
               </a>
               <a class="project-action project-action-secondary" href="https://github.com/convee/kids-games" target="_blank" rel="noopener noreferrer">
-                查看源码
+                GitHub 源码
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
               </a>
             </div>
@@ -191,15 +197,18 @@
           <article class="project-card">
             <div class="card-topline">
               <span class="project-repository">goblog</span>
-              <span class="project-status"><span aria-hidden="true"></span>开源</span>
+              <span class="project-status" data-kind="source"><span aria-hidden="true"></span>开源</span>
             </div>
             <h3 class="project-title">Go Markdown Blog</h3>
             <p class="project-description">使用 Go、MySQL 和服务端模板实现的轻量 Markdown 博客系统，包含内容管理、搜索与安全后台。</p>
+            <ul class="project-tags" aria-label="技术与特性">
+              <li>Go</li><li>MySQL</li><li>Markdown</li>
+            </ul>
             <p class="project-updated">更新于 <time datetime="2026-08-18">2026.08.18</time></p>
-            <div class="card-actions">
+            <div class="card-actions" data-count="1">
               <a class="project-action project-action-primary" href="https://github.com/convee/goblog" target="_blank" rel="noopener noreferrer">
-                查看项目
-                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+                查看 goblog 源码
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8"/></svg>
               </a>
             </div>
           </article>
@@ -220,10 +229,11 @@
       <article class="project-card">
         <div class="card-topline">
           <span class="project-repository"></span>
-          <span class="project-status"><span aria-hidden="true"></span>在线</span>
+          <span class="project-status" data-kind="live"><span aria-hidden="true"></span>在线</span>
         </div>
         <h3 class="project-title"></h3>
         <p class="project-description"></p>
+        <ul class="project-tags" aria-label="技术与特性"></ul>
         <p class="project-updated">更新于 <time></time></p>
         <div class="card-actions">
           <a class="project-action project-action-primary">

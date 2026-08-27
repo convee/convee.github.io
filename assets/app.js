@@ -7,6 +7,10 @@ const fallbackProjects = [
     name: "daily-content-archive",
     title: "AI 与科技每日归档",
     description: "连续收集 Hacker News、X / Twitter、Reddit 与 Product Hunt 的帖子和高价值评论，并保留可追溯来源。",
+    tags: ["AI", "内容归档", "每日更新"],
+    primaryLabel: "浏览每日归档",
+    secondaryLabel: "GitHub 源码",
+    order: 1,
     curated: true,
     html_url: "https://github.com/convee/daily-content-archive",
     pushed_at: "2026-08-26T15:23:40Z",
@@ -16,6 +20,10 @@ const fallbackProjects = [
     name: "kids-games",
     title: "小小游戏乐园",
     description: "给 7 岁小朋友做的 H5 小游戏合集：6 个单文件零依赖游戏，浏览器直接玩",
+    tags: ["H5", "零依赖", "亲子"],
+    primaryLabel: "开始玩",
+    secondaryLabel: "GitHub 源码",
+    order: 2,
     curated: true,
     html_url: "https://github.com/convee/kids-games",
     pushed_at: "2026-08-10T06:05:06Z",
@@ -25,6 +33,9 @@ const fallbackProjects = [
     name: "goblog",
     title: "Go Markdown Blog",
     description: "使用 Go、MySQL 和服务端模板实现的轻量 Markdown 博客系统，包含内容管理、搜索与安全后台。",
+    tags: ["Go", "MySQL", "Markdown"],
+    primaryLabel: "查看 goblog 源码",
+    order: 3,
     curated: true,
     sourceOnly: true,
     status: "开源",
@@ -96,22 +107,35 @@ function createProjectCard(project) {
   const fragment = projectTemplate.content.cloneNode(true);
   const primaryAction = fragment.querySelector(".project-action-primary");
   const sourceAction = fragment.querySelector(".project-action-secondary");
+  const tags = fragment.querySelector(".project-tags");
   const time = fragment.querySelector("time");
   const updatedAt = new Date(project.pushed_at || project.updated_at);
 
   fragment.querySelector(".project-repository").textContent = project.name;
-  fragment.querySelector(".project-status").lastChild.textContent = project.status || "在线";
+  const status = fragment.querySelector(".project-status");
+  status.lastChild.textContent = project.status || "在线";
+  status.dataset.kind = project.sourceOnly ? "source" : "live";
   fragment.querySelector(".project-title").textContent = project.title || project.name;
   fragment.querySelector(".project-description").textContent = project.description || "A project published with GitHub Pages.";
+  const projectTags = project.tags || [];
+  tags.replaceChildren(...projectTags.map((tag) => {
+    const item = document.createElement("li");
+    item.textContent = tag;
+    return item;
+  }));
+  if (!projectTags.length) tags.remove();
   primaryAction.href = projectUrl(project);
+  primaryAction.firstChild.textContent = `${project.primaryLabel || "打开项目"}\n                `;
   primaryAction.setAttribute("aria-label", `打开 ${project.title || project.name}`);
   if (project.sourceOnly) {
     primaryAction.target = "_blank";
     primaryAction.rel = "noopener noreferrer";
-    primaryAction.firstChild.textContent = "查看项目\n                ";
     primaryAction.setAttribute("aria-label", `查看 ${project.title || project.name}（新窗口）`);
+    primaryAction.querySelector("path").setAttribute("d", "M5 15 15 5M7 5h8v8");
+    fragment.querySelector(".card-actions").dataset.count = "1";
     sourceAction.remove();
   } else {
+    sourceAction.firstChild.textContent = `${project.secondaryLabel || "查看源码"}\n                `;
     sourceAction.href = project.html_url;
     sourceAction.setAttribute("aria-label", `查看 ${project.title || project.name} 源码（新窗口）`);
   }
@@ -223,14 +247,17 @@ async function discoverProjects() {
         pushed_at: repository.pushed_at,
         updated_at: repository.updated_at,
       }))
-      .sort((left, right) => new Date(right.pushed_at || right.updated_at) - new Date(left.pushed_at || left.updated_at));
+      .sort((left, right) => (
+        (left.order ?? 1000) - (right.order ?? 1000)
+        || new Date(right.pushed_at || right.updated_at) - new Date(left.pushed_at || left.updated_at)
+      ));
     const projects = await Promise.all(discoveredProjects.map(enrichPublishedMetadata));
 
     renderProjects(projects);
-    setStatus("ready", `${projects.length} 个项目 · 目录自动更新`);
+    setStatus("ready", `已同步 GitHub · ${projects.length} 个项目`);
   } catch (error) {
     renderProjects(fallbackProjects);
-    setStatus("fallback", `${fallbackProjects.length} 个项目 · 当前显示离线目录`);
+    setStatus("fallback", `${fallbackProjects.length} 个项目 · 显示最近目录`);
     console.warn("Project discovery fell back to the embedded directory.", error);
   } finally {
     window.clearTimeout(timeoutId);

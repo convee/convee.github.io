@@ -315,13 +315,13 @@ h1 em {
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--line);
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .project-card {
   position: relative;
   display: flex;
-  min-height: 16.5rem;
+  min-height: 21rem;
   flex-direction: column;
   padding: clamp(1.15rem, 2.25vw, 1.75rem);
   background: var(--surface);
@@ -331,10 +331,6 @@ h1 em {
 .project-card:hover,
 .project-card:focus-within {
   background: var(--surface-hover);
-}
-
-.project-card:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
 }
 
 .card-topline {
@@ -370,6 +366,10 @@ h1 em {
   background: var(--focus);
 }
 
+.project-status[data-kind="source"] span {
+  background: var(--accent);
+}
+
 .project-title {
   margin: clamp(1.35rem, 2.5vw, 2rem) 0 0.6rem;
   font-family: var(--display);
@@ -388,6 +388,24 @@ h1 em {
   line-height: 1.5;
 }
 
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.project-tags li {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
 .project-updated {
   margin-top: auto;
   margin-bottom: 0.75rem;
@@ -401,6 +419,10 @@ h1 em {
   display: grid;
   gap: 0.75rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card-actions[data-count="1"] {
+  grid-template-columns: 1fr;
 }
 
 .project-action {
@@ -503,11 +525,11 @@ h1 em {
   .hero {
     min-height: auto;
     grid-template-columns: 1fr;
-    padding-block: 2.75rem 2.5rem;
+    padding-block: 2.25rem 2rem;
   }
 
   h1 {
-    font-size: clamp(3.2rem, 17vw, 5.2rem);
+    font-size: clamp(3rem, 15vw, 4.6rem);
   }
 
   .hero-note {
@@ -525,7 +547,7 @@ h1 em {
   }
 
   .project-card {
-    min-height: 19rem;
+    min-height: 20rem;
   }
 
   .site-footer {
@@ -533,6 +555,22 @@ h1 em {
     flex-direction: column;
     justify-content: center;
     gap: 0.25rem;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1020px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .card-actions {
+    grid-template-columns: 1fr;
   }
 }
 
