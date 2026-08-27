@@ -104,25 +104,25 @@ function updateStructuredData(projects) {
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://convee.github.io/#website",
-        url: "https://convee.github.io/",
+        "@id": "https://convee.cn/#website",
+        url: "https://convee.cn/",
         name: "Convee",
         alternateName: "柚子吧",
         description: "柚子吧（Convee）的公开项目集，收录可直接体验的工具、内容实验与独立作品。",
         inLanguage: "zh-CN",
-        publisher: { "@id": "https://convee.github.io/#creator" },
+        publisher: { "@id": "https://convee.cn/#creator" },
       },
       {
         "@type": "Person",
-        "@id": "https://convee.github.io/#creator",
+        "@id": "https://convee.cn/#creator",
         name: "柚子吧",
         alternateName: "Convee",
-        url: "https://convee.github.io/",
+        url: "https://convee.cn/",
         sameAs: ["https://github.com/convee"],
       },
       {
         "@type": "ItemList",
-        "@id": "https://convee.github.io/#projects",
+        "@id": "https://convee.cn/#projects",
         name: "Convee 公开项目",
         numberOfItems: projects.length,
         itemListElement: projects.map((project, index) => ({

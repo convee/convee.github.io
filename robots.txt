@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://convee.github.io/sitemap.xml
+Sitemap: https://convee.cn/sitemap.xml

@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 
 const GITHUB_USER = "convee";
 const ROOT_REPOSITORY = `${GITHUB_USER}.github.io`;
-const SITE_ORIGIN = `https://${ROOT_REPOSITORY}`;
+const SITE_ORIGIN = "https://convee.cn";
 const API_URL = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&type=owner&sort=updated`;
 const outputDirectory = resolve(process.env.OUTPUT_DIR || ".");
 

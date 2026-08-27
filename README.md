@@ -1,6 +1,6 @@
 # convee.github.io
 
-The project index for [convee.github.io](https://convee.github.io/).
+The project index for [convee.cn](https://convee.cn/), hosted by GitHub Pages from `convee.github.io`.
 
 ## Automatic project discovery
 
@@ -11,6 +11,7 @@ Known projects use curated titles and descriptions. For newly discovered project
 The current known project list is embedded in the HTML and JavaScript as a resilient fallback for visitors whose GitHub API request is unavailable or rate-limited.
 
 Pushes to `master` are published by the GitHub Pages workflow in `.github/workflows/pages.yml`.
+The checked-in `CNAME` file keeps the custom domain attached to every deployment artifact.
 
 ## Search discovery
 
