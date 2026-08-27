@@ -4,7 +4,9 @@ The project index for [convee.cn](https://convee.cn/), hosted by GitHub Pages fr
 
 ## Automatic project discovery
 
-The homepage reads the public GitHub repositories API in the browser and lists every repository owned by `convee` whose `has_pages` field is `true`. The root repository itself is excluded, so each card points to its conventional project site at `/<repository>/`.
+The homepage reads the public GitHub repositories API in the browser and lists every repository owned by `convee` whose `has_pages` field is `true`. The root repository itself is excluded, so each published card points to its conventional project site at `/<repository>/`.
+
+Curated source-only projects such as `goblog` are also included in the directory. Their primary action links to the source repository instead of presenting a nonexistent GitHub Pages URL.
 
 Known projects use curated titles and descriptions. For newly discovered projects, the page reads each same-origin published document's title and meta description to present human-facing project information. If that request fails, repository metadata remains available. Every card provides separate, labeled actions for the live project and its source repository.
 

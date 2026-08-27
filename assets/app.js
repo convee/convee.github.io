@@ -21,6 +21,18 @@ const fallbackProjects = [
     pushed_at: "2026-08-10T06:05:06Z",
     updated_at: "2026-08-19T11:41:53Z",
   },
+  {
+    name: "goblog",
+    title: "Go Markdown Blog",
+    description: "使用 Go、MySQL 和服务端模板实现的轻量 Markdown 博客系统，包含内容管理、搜索与安全后台。",
+    curated: true,
+    sourceOnly: true,
+    status: "开源",
+    project_url: "https://github.com/convee/goblog",
+    html_url: "https://github.com/convee/goblog",
+    pushed_at: "2026-08-18T21:34:29Z",
+    updated_at: "2026-08-12T06:07:03Z",
+  },
 ];
 
 const projectList = document.querySelector("#project-list");
@@ -39,6 +51,10 @@ const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
 
 function projectPath(name) {
   return `/${encodeURIComponent(name)}/`;
+}
+
+function projectUrl(project) {
+  return project.project_url || projectPath(project.name);
 }
 
 function publishedTitle(rawTitle, fallback) {
@@ -84,12 +100,21 @@ function createProjectCard(project) {
   const updatedAt = new Date(project.pushed_at || project.updated_at);
 
   fragment.querySelector(".project-repository").textContent = project.name;
+  fragment.querySelector(".project-status").lastChild.textContent = project.status || "在线";
   fragment.querySelector(".project-title").textContent = project.title || project.name;
   fragment.querySelector(".project-description").textContent = project.description || "A project published with GitHub Pages.";
-  primaryAction.href = projectPath(project.name);
+  primaryAction.href = projectUrl(project);
   primaryAction.setAttribute("aria-label", `打开 ${project.title || project.name}`);
-  sourceAction.href = project.html_url;
-  sourceAction.setAttribute("aria-label", `查看 ${project.title || project.name} 源码（新窗口）`);
+  if (project.sourceOnly) {
+    primaryAction.target = "_blank";
+    primaryAction.rel = "noopener noreferrer";
+    primaryAction.firstChild.textContent = "查看项目\n                ";
+    primaryAction.setAttribute("aria-label", `查看 ${project.title || project.name}（新窗口）`);
+    sourceAction.remove();
+  } else {
+    sourceAction.href = project.html_url;
+    sourceAction.setAttribute("aria-label", `查看 ${project.title || project.name} 源码（新窗口）`);
+  }
   time.dateTime = Number.isNaN(updatedAt.getTime()) ? "" : updatedAt.toISOString().slice(0, 10);
   time.textContent = Number.isNaN(updatedAt.getTime()) ? "持续更新" : dateFormatter.format(updatedAt).replaceAll("/", ".");
 
@@ -128,7 +153,7 @@ function updateStructuredData(projects) {
         itemListElement: projects.map((project, index) => ({
           "@type": "ListItem",
           position: index + 1,
-          url: new URL(projectPath(project.name), window.location.origin).href,
+          url: new URL(projectUrl(project), window.location.origin).href,
           name: project.title || project.name,
         })),
       },
@@ -177,7 +202,9 @@ async function discoverProjects() {
 
     const repositories = await response.json();
     const discoveredProjects = repositories
-      .filter((repository) => repository.has_pages && repository.name !== ROOT_REPOSITORY)
+      .filter((repository) => (
+        repository.has_pages || fallbackProjects.some((project) => project.name === repository.name)
+      ) && repository.name !== ROOT_REPOSITORY)
       .map((repository) => ({
         ...repository,
         ...fallbackProjects.find((project) => project.name === repository.name),
