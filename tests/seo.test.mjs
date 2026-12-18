@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
 const siteOrigin = "https://convee.cn";
@@ -28,24 +28,40 @@ test("homepage exposes canonical search and social metadata", async () => {
   assert.doesNotMatch(html, /https:\/\/convee\.github\.io/);
 });
 
-test("homepage JSON-LD is valid and aligned with visible projects", async () => {
+test("homepage JSON-LD is valid and lists all 7 Convee products", async () => {
   const html = await source("index.html");
   const jsonLd = html.match(/<script id="structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
 
   assert.ok(jsonLd, "structured data block is missing");
   const data = JSON.parse(jsonLd);
   const website = data["@graph"].find((node) => node["@type"] === "WebSite");
+  const org = data["@graph"].find((node) => node["@type"] === "Organization");
   const image = data["@graph"].find((node) => node["@type"] === "ImageObject");
-  const projects = data["@graph"].find((node) => node["@type"] === "ItemList");
+  const products = data["@graph"].find((node) => node["@type"] === "ItemList");
 
   assert.equal(website.url, `${siteOrigin}/`);
   assert.equal(website.name, "Convee");
+  assert.equal(org.name, "Convee");
   assert.equal(image.contentUrl, `${siteOrigin}/assets/og-image.png`);
   assert.equal(image.width, 1200);
   assert.equal(image.height, 630);
-  assert.equal(projects.numberOfItems, 3);
-  assert.equal(projects.itemListElement.length, 3);
-  assert.ok(projects.itemListElement.some((item) => item.name === "Go Markdown Blog"));
+  assert.equal(products.numberOfItems, 7);
+  assert.equal(products.itemListElement.length, 7);
+  for (const name of ["AngleCue", "DTCShield", "Chaoschemy", "Name Tracing Sheets", "Winter Arc Contract", "Challenge Contract", "Listvaro"]) {
+    assert.ok(products.itemListElement.some((item) => item.name === name), `missing ${name} in JSON-LD`);
+  }
+});
+
+test("generated visual assets exist on disk", async () => {
+  for (const asset of [
+    "assets/og-image.png",
+    "assets/images/hero.jpg",
+    "assets/images/pillar-saas.jpg",
+    "assets/images/pillar-puzzles.jpg",
+    "assets/images/pillar-printables.jpg",
+  ]) {
+    await access(new URL(`../${asset}`, import.meta.url));
+  }
 });
 
 test("crawl controls expose only canonical convee.cn URLs", async () => {

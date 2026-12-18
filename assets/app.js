@@ -1,268 +1,185 @@
-const GITHUB_USER = "convee";
-const ROOT_REPOSITORY = `${GITHUB_USER}.github.io`;
-const API_URL = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&type=owner&sort=updated`;
-
-const fallbackProjects = [
-  {
-    name: "daily-content-archive",
-    title: "AI 与科技每日归档",
-    description: "连续收集 Hacker News、X / Twitter、Reddit 与 Product Hunt 的帖子和高价值评论，并保留可追溯来源。",
-    tags: ["AI", "内容归档", "每日更新"],
-    primaryLabel: "浏览每日归档",
-    secondaryLabel: "GitHub 源码",
-    order: 1,
-    curated: true,
-    html_url: "https://github.com/convee/daily-content-archive",
-    pushed_at: "2026-08-26T15:23:40Z",
-    updated_at: "2026-08-26T13:11:47Z",
+const I18N = {
+  zh: {
+    nav_products: "产品矩阵",
+    nav_pillars: "三条产品线",
+    nav_oss: "开源与归档",
+    hero_eyebrow: "CONVEE STUDIO · INDEPENDENT WEB PRODUCTS",
+    hero_title: "把高频需求，做成<br><em>打开就能用</em>的网页工具。",
+    hero_lead:
+      "7 个持续运转的独立 Web 产品，覆盖创作者与电商 SaaS、浏览器益智游戏与求解器、免登录可打印与清单工具。不堆概念，直达结果。",
+    hero_cta_primary: "浏览全部 7 个产品",
+    hero_cta_secondary: "GitHub 主页 ↗",
+    stat_products: "在线产品",
+    stat_pillars: "核心方向",
+    stat_signup: "免注册体验",
+    pillars_title: "三条产品线",
+    pillars_subtitle: "每个站点都聚焦一个清晰场景，首屏即可直接使用。",
+    pillar_saas_title: "创作者与电商 SaaS",
+    pillar_saas_desc:
+      "短视频跨平台字幕提取、Hosted MCP 开发者接口、TikTok Shop 卖家研究，以及 DTC 独立站合规风控体检。",
+    pillar_puzzles_title: "浏览器益智游戏与求解器",
+    pillar_puzzles_desc:
+      "即开即玩的轻量解谜游戏（Cat Nap、Potion Sort、Elemental 2048），搭配 2048、Water Sort、Queens、扫雷等免费求解器。",
+    pillar_printables_title: "免登录可打印与效率工具",
+    pillar_printables_desc:
+      "数据不出浏览器的名字/草书描红练习纸、90 天挑战契约打印表，以及清单去重、对比与抽签分组工具。",
+    products_title: "产品导航目录",
+    filter_all: "全部 (7)",
+    filter_saas: "创作者与电商 SaaS (2)",
+    filter_puzzles: "游戏与求解器 (1)",
+    filter_printables: "可打印与效率工具 (4)",
+    badge_freemium: "免费 + Lite / Pro",
+    badge_freemium_pro: "免费 + Pro",
+    badge_free: "免费即玩",
+    badge_free_local: "免费 · 本地运行",
+    desc_anglecue:
+      "TikTok、Instagram Reels 与 YouTube Shorts 免费字幕提取（TXT/SRT/批量 CSV、12 语翻译、脚本改写、REST API & Hosted MCP），兼备 TikTok Shop 买家疑问分析与达人寄样初筛工具。",
+    desc_dtcshield:
+      "面向跨境 DTC 独立站的合规与店铺风险体检扫描工具：输入域名即可排查政策缺失、宣称风险与支付审核卡点，输出可一键复制的合规改写文案与导出报告。",
+    desc_chaoschemy:
+      "原创浏览器益智解谜游戏与免费求解器站：包含 Cat Nap、Potion Sort、Elemental 2048 等零下载小游戏，以及 2048、Water Sort、Queens、Minesweeper、Nonogram 实时分步求解工具。",
+    desc_nts:
+      "免费英文名字与手写描红练习纸生成器：支持印刷体、D'Nealian 斜体与英文草书（Cursive），涵盖整班名单批量、A–Z 字母、数字、Sight Words 与控笔图形，直接打印 Letter/A4。",
+    desc_wac:
+      "免费 Winter Arc 个人承诺契约生成器与 90 天习惯追踪表：自定义目标规则、导出高清 PNG 契约图或手机锁屏壁纸，支持英语、西班牙语与俄语版本。",
+    desc_cc:
+      "自律挑战契约与目标规划工具合集：内置 Dry January、75 Soft、No Spend Month、No Sugar 等预设契约、可打印打卡表，以及学习/写作目标与日期倒数计算器。",
+    desc_listvaro:
+      "零上传纯前端清单处理工具箱：支持两表对比、行去重、随机分组（Team Generator）与 Secret Santa 匿名抽签配对，粘贴即出结果，一键复制不留存隐私。",
+    cta_anglecue: "打开字幕提取器 ↗",
+    cta_home: "官网首页",
+    cta_dtcshield: "立即扫描店铺 ↗",
+    cta_chaoschemy: "开始游玩 / 求解 ↗",
+    cta_nts: "生成练习纸 ↗",
+    cta_wac: "生成我的契约 ↗",
+    cta_cc: "选择挑战模板 ↗",
+    cta_listvaro: "打开清单工具 ↗",
+    oss_title: "开源项目与早期归档",
+    oss_subtitle: "公开仓库与早期内容实验，全部保留可访问入口。",
+    oss_daily_title: "AI 与科技每日归档",
+    oss_daily_desc: "持续汇总 Hacker News、Reddit 与 Product Hunt 的技术讨论与来源链接。",
+    oss_solver_desc: "零依赖颜色分瓶益智题求解引擎，驱动 Chaoschemy 线上求解器。",
+    oss_goblog_desc: "基于 Go、MySQL 与服务端模板构建的轻量开源 Markdown 博客系统。",
+    footer_note: "专注独立 Web 工具、SaaS 与浏览器益智体验。所有产品均支持免登录首屏试用。",
   },
-  {
-    name: "kids-games",
-    title: "小小游戏乐园",
-    description: "给 7 岁小朋友做的 H5 小游戏合集：6 个单文件零依赖游戏，浏览器直接玩",
-    tags: ["H5", "零依赖", "亲子"],
-    primaryLabel: "开始玩",
-    secondaryLabel: "GitHub 源码",
-    order: 2,
-    curated: true,
-    html_url: "https://github.com/convee/kids-games",
-    pushed_at: "2026-08-10T06:05:06Z",
-    updated_at: "2026-08-19T11:41:53Z",
+  en: {
+    nav_products: "Products",
+    nav_pillars: "Pillars",
+    nav_oss: "Open Source",
+    hero_eyebrow: "CONVEE STUDIO · INDEPENDENT WEB PRODUCTS",
+    hero_title: "Useful web tools<br>you can <em>open and run</em><br>in seconds.",
+    hero_lead:
+      "7 live independent web products across creator & e-commerce SaaS, browser puzzle games & solvers, and zero-signup printable utilities.",
+    hero_cta_primary: "Explore all 7 products",
+    hero_cta_secondary: "GitHub ↗",
+    stat_products: "Live products",
+    stat_pillars: "Core pillars",
+    stat_signup: "No-signup start",
+    pillars_title: "Three Product Pillars",
+    pillars_subtitle: "Every site focuses on one clear workflow—usable right from the first screen.",
+    pillar_saas_title: "Creator & E-Commerce SaaS",
+    pillar_saas_desc:
+      "Cross-platform short-form video transcripts, Hosted MCP & REST API, TikTok Shop seller research, and DTC storefront compliance scanning.",
+    pillar_puzzles_title: "Browser Puzzles & Solvers",
+    pillar_puzzles_desc:
+      "Instant browser puzzle games (Cat Nap, Potion Sort, Elemental 2048) paired with free step-by-step solvers for 2048, Water Sort, Queens, Minesweeper, and Nonogram.",
+    pillar_printables_title: "Printables & Browser Utilities",
+    pillar_printables_desc:
+      "Client-side name & cursive handwriting tracing sheets, printable 90-day commitment contracts, and zero-upload list tools.",
+    products_title: "Product Directory",
+    filter_all: "All (7)",
+    filter_saas: "Creator & SaaS (2)",
+    filter_puzzles: "Puzzles & Solvers (1)",
+    filter_printables: "Printables & Lists (4)",
+    badge_freemium: "Free + Lite / Pro",
+    badge_freemium_pro: "Free + Pro",
+    badge_free: "Free to play",
+    badge_free_local: "Free · Local",
+    desc_anglecue:
+      "Free TikTok, Instagram Reels & YouTube Shorts transcript generator (TXT/SRT/batch CSV, 12-language translation, script rewrite, REST API & Hosted MCP), plus TikTok Shop seller tools.",
+    desc_dtcshield:
+      "Compliance & risk scanner for DTC e-commerce storefronts: check policy gaps, claim risks, and payment review blockers with copy-ready rewrites and exportable reports.",
+    desc_chaoschemy:
+      "Original browser puzzle games (Cat Nap, Potion Sort, Elemental 2048) and free solvers for 2048, Water Sort, Queens, Minesweeper, and Nonogram—zero download.",
+    desc_nts:
+      "Free printable name, cursive, A–Z letter, number, sight-word, and pre-writing tracing worksheet generator. Runs locally in your browser for Letter & A4.",
+    desc_wac:
+      "Free Winter Arc commitment contract generator and 90-day habit tracker sheet: export print-ready PNG contracts and lock-screen wallpapers in EN, ES, and RU.",
+    desc_cc:
+      "Printable self-challenge contracts and calculators for Dry January, 75 Soft, No Spend Month, No Sugar, plus study and writing goal planners.",
+    desc_listvaro:
+      "Zero-upload browser list utilities: compare two lists, remove duplicates, build random teams, and run Secret Santa draws locally without leaving your browser.",
+    cta_anglecue: "Open transcript tool ↗",
+    cta_home: "Homepage",
+    cta_dtcshield: "Scan a store ↗",
+    cta_chaoschemy: "Play & solve ↗",
+    cta_nts: "Build worksheets ↗",
+    cta_wac: "Create contract ↗",
+    cta_cc: "Browse challenges ↗",
+    cta_listvaro: "Open list tools ↗",
+    oss_title: "Open Source & Archives",
+    oss_subtitle: "Public repositories and early web experiments maintained by Convee.",
+    oss_daily_title: "AI & Tech Daily Archive",
+    oss_daily_desc: "Curated daily discussions and traceable sources from Hacker News, Reddit, and Product Hunt.",
+    oss_solver_desc: "Dependency-free water/color sort puzzle solver powering Chaoschemy online tools.",
+    oss_goblog_desc: "Lightweight open-source Markdown blog system built with Go, MySQL, and server templates.",
+    footer_note: "Independent studio building practical web tools, SaaS, and browser puzzle games.",
   },
-  {
-    name: "goblog",
-    title: "Go Markdown Blog",
-    description: "使用 Go、MySQL 和服务端模板实现的轻量 Markdown 博客系统，包含内容管理、搜索与安全后台。",
-    tags: ["Go", "MySQL", "Markdown"],
-    primaryLabel: "查看 goblog 源码",
-    order: 3,
-    curated: true,
-    sourceOnly: true,
-    status: "开源",
-    project_url: "https://github.com/convee/goblog",
-    html_url: "https://github.com/convee/goblog",
-    pushed_at: "2026-08-18T21:34:29Z",
-    updated_at: "2026-08-12T06:07:03Z",
-  },
-];
+};
 
-const projectList = document.querySelector("#project-list");
-const projectTemplate = document.querySelector("#project-template");
-const syncStatus = document.querySelector("#sync-status");
-const syncStatusText = document.querySelector("#sync-status-text");
-const currentYear = document.querySelector("#current-year");
-const projectCountLabels = document.querySelectorAll("[data-project-count]");
-const structuredData = document.querySelector("#structured-data");
+const yearEl = document.getElementById("current-year");
+if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-});
+// Category filtering
+const pills = [...document.querySelectorAll(".filter-pill")];
+const cards = [...document.querySelectorAll(".product-card")];
 
-function projectPath(name) {
-  return `/${encodeURIComponent(name)}/`;
+function applyFilter(category) {
+  for (const pill of pills) {
+    const active = pill.dataset.filter === category;
+    pill.classList.toggle("is-active", active);
+    pill.setAttribute("aria-selected", String(active));
+  }
+  for (const card of cards) {
+    card.hidden = category !== "all" && card.dataset.category !== category;
+  }
 }
 
-function projectUrl(project) {
-  return project.project_url || projectPath(project.name);
+for (const pill of pills) {
+  pill.addEventListener("click", () => applyFilter(pill.dataset.filter || "all"));
 }
 
-function publishedTitle(rawTitle, fallback) {
-  const title = rawTitle?.split(/\s+[·|—–]\s+/u)[0]?.trim();
-  return title || fallback;
-}
+// Language toggle (ZH / EN)
+const langBtn = document.getElementById("lang-toggle");
+let currentLang = "zh";
 
-async function enrichPublishedMetadata(project) {
-  if (project.curated) return project;
-
-  const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 2500);
-
+function applyLang(lang) {
+  currentLang = lang === "en" ? "en" : "zh";
+  const dict = I18N[currentLang];
+  document.documentElement.lang = currentLang === "en" ? "en" : "zh-CN";
+  for (const el of document.querySelectorAll("[data-i18n]")) {
+    const key = el.getAttribute("data-i18n");
+    if (key && dict[key]) el.textContent = dict[key];
+  }
+  for (const el of document.querySelectorAll("[data-i18n-html]")) {
+    const key = el.getAttribute("data-i18n-html");
+    if (key && dict[key]) el.innerHTML = dict[key];
+  }
+  if (langBtn) langBtn.textContent = currentLang === "zh" ? "EN" : "中文";
   try {
-    const response = await fetch(projectPath(project.name), {
-      headers: { Accept: "text/html" },
-      signal: controller.signal,
-    });
-
-    if (!response.ok) return project;
-
-    const documentText = await response.text();
-    const publishedDocument = new DOMParser().parseFromString(documentText, "text/html");
-    const description = publishedDocument.querySelector('meta[name="description"]')?.content?.trim();
-
-    return {
-      ...project,
-      title: publishedTitle(publishedDocument.title, project.name),
-      description: description || project.description,
-    };
+    localStorage.setItem("convee:lang", currentLang);
   } catch {
-    return project;
-  } finally {
-    window.clearTimeout(timeoutId);
+    /* ignore storage restrictions */
   }
 }
 
-function createProjectCard(project) {
-  const fragment = projectTemplate.content.cloneNode(true);
-  const primaryAction = fragment.querySelector(".project-action-primary");
-  const sourceAction = fragment.querySelector(".project-action-secondary");
-  const tags = fragment.querySelector(".project-tags");
-  const time = fragment.querySelector("time");
-  const updatedAt = new Date(project.pushed_at || project.updated_at);
-
-  fragment.querySelector(".project-repository").textContent = project.name;
-  const status = fragment.querySelector(".project-status");
-  status.lastChild.textContent = project.status || "在线";
-  status.dataset.kind = project.sourceOnly ? "source" : "live";
-  fragment.querySelector(".project-title").textContent = project.title || project.name;
-  fragment.querySelector(".project-description").textContent = project.description || "A project published with GitHub Pages.";
-  const projectTags = project.tags || [];
-  tags.replaceChildren(...projectTags.map((tag) => {
-    const item = document.createElement("li");
-    item.textContent = tag;
-    return item;
-  }));
-  if (!projectTags.length) tags.remove();
-  primaryAction.href = projectUrl(project);
-  primaryAction.firstChild.textContent = `${project.primaryLabel || "打开项目"}\n                `;
-  primaryAction.setAttribute("aria-label", `打开 ${project.title || project.name}`);
-  if (project.sourceOnly) {
-    primaryAction.target = "_blank";
-    primaryAction.rel = "noopener noreferrer";
-    primaryAction.setAttribute("aria-label", `查看 ${project.title || project.name}（新窗口）`);
-    primaryAction.querySelector("path").setAttribute("d", "M5 15 15 5M7 5h8v8");
-    fragment.querySelector(".card-actions").dataset.count = "1";
-    sourceAction.remove();
-  } else {
-    sourceAction.firstChild.textContent = `${project.secondaryLabel || "查看源码"}\n                `;
-    sourceAction.href = project.html_url;
-    sourceAction.setAttribute("aria-label", `查看 ${project.title || project.name} 源码（新窗口）`);
-  }
-  time.dateTime = Number.isNaN(updatedAt.getTime()) ? "" : updatedAt.toISOString().slice(0, 10);
-  time.textContent = Number.isNaN(updatedAt.getTime()) ? "持续更新" : dateFormatter.format(updatedAt).replaceAll("/", ".");
-
-  return fragment;
+if (langBtn) {
+  langBtn.addEventListener("click", () => applyLang(currentLang === "zh" ? "en" : "zh"));
 }
 
-function updateStructuredData(projects) {
-  if (!structuredData) return;
-
-  const graph = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://convee.cn/#website",
-        url: "https://convee.cn/",
-        name: "Convee",
-        alternateName: "柚子吧",
-        description: "柚子吧（Convee）的公开项目集，收录可直接体验的工具、内容实验与独立作品。",
-        inLanguage: "zh-CN",
-        isAccessibleForFree: true,
-        image: { "@id": "https://convee.cn/#primaryimage" },
-        publisher: { "@id": "https://convee.cn/#creator" },
-      },
-      {
-        "@type": "ImageObject",
-        "@id": "https://convee.cn/#primaryimage",
-        url: "https://convee.cn/assets/og-image.png",
-        contentUrl: "https://convee.cn/assets/og-image.png",
-        width: 1200,
-        height: 630,
-        caption: "Convee — Build in Public 项目集",
-      },
-      {
-        "@type": "Person",
-        "@id": "https://convee.cn/#creator",
-        name: "柚子吧",
-        alternateName: "Convee",
-        url: "https://convee.cn/",
-        sameAs: ["https://github.com/convee"],
-      },
-      {
-        "@type": "ItemList",
-        "@id": "https://convee.cn/#projects",
-        name: "Convee 公开项目",
-        numberOfItems: projects.length,
-        itemListElement: projects.map((project, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          url: new URL(projectUrl(project), window.location.origin).href,
-          name: project.title || project.name,
-        })),
-      },
-    ],
-  };
-
-  structuredData.textContent = JSON.stringify(graph);
+try {
+  const saved = localStorage.getItem("convee:lang");
+  if (saved === "en") applyLang("en");
+} catch {
+  /* ignore */
 }
-
-function renderProjects(projects) {
-  projectCountLabels.forEach((label) => { label.textContent = projects.length; });
-  updateStructuredData(projects);
-
-  if (!projects.length) {
-    const emptyState = document.createElement("p");
-    emptyState.className = "empty-state";
-    emptyState.textContent = "暂时没有发现公开的 GitHub Pages 项目。";
-    projectList.replaceChildren(emptyState);
-    projectList.setAttribute("aria-busy", "false");
-    return;
-  }
-
-  const cards = projects.map(createProjectCard);
-  projectList.replaceChildren(...cards);
-  projectList.setAttribute("aria-busy", "false");
-}
-
-function setStatus(state, message) {
-  syncStatus.dataset.state = state;
-  syncStatusText.textContent = message;
-}
-
-async function discoverProjects() {
-  const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), 7000);
-
-  try {
-    const response = await fetch(API_URL, {
-      headers: { Accept: "application/vnd.github+json" },
-      signal: controller.signal,
-    });
-
-    if (!response.ok) {
-      throw new Error(`GitHub API responded with ${response.status}`);
-    }
-
-    const repositories = await response.json();
-    const discoveredProjects = repositories
-      .filter((repository) => (
-        repository.has_pages || fallbackProjects.some((project) => project.name === repository.name)
-      ) && repository.name !== ROOT_REPOSITORY)
-      .map((repository) => ({
-        ...repository,
-        ...fallbackProjects.find((project) => project.name === repository.name),
-        html_url: repository.html_url,
-        pushed_at: repository.pushed_at,
-        updated_at: repository.updated_at,
-      }))
-      .sort((left, right) => (
-        (left.order ?? 1000) - (right.order ?? 1000)
-        || new Date(right.pushed_at || right.updated_at) - new Date(left.pushed_at || left.updated_at)
-      ));
-    const projects = await Promise.all(discoveredProjects.map(enrichPublishedMetadata));
-
-    renderProjects(projects);
-    setStatus("ready", `已同步 GitHub · ${projects.length} 个项目`);
-  } catch (error) {
-    renderProjects(fallbackProjects);
-    setStatus("fallback", `${fallbackProjects.length} 个项目 · 显示最近目录`);
-    console.warn("Project discovery fell back to the embedded directory.", error);
-  } finally {
-    window.clearTimeout(timeoutId);
-  }
-}
-
-currentYear.textContent = new Date().getFullYear();
-discoverProjects();

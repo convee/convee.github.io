@@ -6,37 +6,41 @@ async function source(path) {
   return readFile(new URL(`../${path}`, import.meta.url), "utf8");
 }
 
-test("project directory preserves a stable, scannable order", async () => {
+test("product directory renders all 7 live Convee sites and 3 pillars with artwork", async () => {
   const html = await source("index.html");
-  const daily = html.indexOf('<span class="project-repository">daily-content-archive</span>');
-  const games = html.indexOf('<span class="project-repository">kids-games</span>');
-  const goblog = html.indexOf('<span class="project-repository">goblog</span>');
 
-  assert.ok(daily >= 0 && games > daily && goblog > games);
-  assert.match(html, /浏览每日归档/);
-  assert.match(html, /开始玩/);
-  assert.match(html, /查看 goblog 源码/);
-  assert.match(html, /<li>AI<\/li><li>内容归档<\/li><li>每日更新<\/li>/);
-  assert.match(html, /data-kind="source"/);
-  assert.match(html, /data-count="1"/);
+  for (const domain of [
+    "https://anglecue.app",
+    "https://dtcshield.com",
+    "https://chaoschemy.com",
+    "https://nametracingsheets.com",
+    "https://winterarccontract.com",
+    "https://challengecontract.com",
+    "https://listvaro.com",
+  ]) {
+    assert.ok(html.includes(domain), `missing link to ${domain}`);
+  }
+  assert.match(html, /\/assets\/images\/hero\.jpg/);
+  assert.match(html, /\/assets\/images\/pillar-saas\.jpg/);
+  assert.match(html, /\/assets\/images\/pillar-puzzles\.jpg/);
+  assert.match(html, /\/assets\/images\/pillar-printables\.jpg/);
+  assert.match(html, /data-filter="saas"/);
+  assert.match(html, /id="lang-toggle"/);
 });
 
-test("responsive CSS supports balanced desktop cards and mobile actions", async () => {
+test("responsive CSS supports 3-col desktop, 2-col tablet, and 1-col mobile grids", async () => {
   const css = await source("assets/styles.css");
 
   assert.match(css, /grid-template-columns:\s*repeat\(3, minmax\(0, 1fr\)\)/);
-  assert.match(css, /@media \(min-width: 761px\) and \(max-width: 1020px\)/);
+  assert.match(css, /@media \(max-width: 1020px\)/);
+  assert.match(css, /@media \(max-width: 680px\)/);
   assert.match(css, /@media \(max-width: 420px\)[\s\S]*?\.card-actions\s*\{[\s\S]*?grid-template-columns:\s*1fr/);
-  assert.match(css, /\.project-status\[data-kind="source"\] span/);
-  assert.match(css, /min-height:\s*48px/);
 });
 
-test("runtime discovery keeps curated projects stable", async () => {
+test("client JS implements category filtering and ZH/EN language toggle", async () => {
   const app = await source("assets/app.js");
 
-  assert.match(app, /order:\s*1/);
-  assert.match(app, /order:\s*2/);
-  assert.match(app, /order:\s*3/);
-  assert.match(app, /left\.order \?\? 1000/);
-  assert.match(app, /已同步 GitHub/);
+  assert.match(app, /function applyFilter/);
+  assert.match(app, /function applyLang/);
+  assert.match(app, /convee:lang/);
 });
