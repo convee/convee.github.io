@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { access, readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
 const siteOrigin = "https://convee.cn";
@@ -22,9 +22,10 @@ test("homepage exposes canonical search and social metadata", async () => {
   assert.match(html, /<html lang="zh-CN">/);
   assert.match(html, new RegExp(`<link rel="canonical" href="${siteOrigin}/">`));
   assert.equal(metaContent(html, "property", "og:url"), `${siteOrigin}/`);
-  assert.equal(metaContent(html, "property", "og:image"), `${siteOrigin}/assets/og-image.png`);
+  assert.equal(metaContent(html, "property", "og:image"), `${siteOrigin}/assets/og-image.jpg`);
+  assert.equal(metaContent(html, "property", "og:image:type"), "image/jpeg");
   assert.equal(metaContent(html, "name", "twitter:card"), "summary_large_image");
-  assert.equal(metaContent(html, "name", "twitter:image"), `${siteOrigin}/assets/og-image.png`);
+  assert.equal(metaContent(html, "name", "twitter:image"), `${siteOrigin}/assets/og-image.jpg`);
   assert.doesNotMatch(html, /https:\/\/convee\.github\.io/);
 });
 
@@ -42,7 +43,7 @@ test("homepage JSON-LD is valid and lists all 7 Convee products", async () => {
   assert.equal(website.url, `${siteOrigin}/`);
   assert.equal(website.name, "Convee");
   assert.equal(org.name, "Convee");
-  assert.equal(image.contentUrl, `${siteOrigin}/assets/og-image.png`);
+  assert.equal(image.contentUrl, `${siteOrigin}/assets/og-image.jpg`);
   assert.equal(image.width, 1200);
   assert.equal(image.height, 630);
   assert.equal(products.numberOfItems, 7);
@@ -52,9 +53,9 @@ test("homepage JSON-LD is valid and lists all 7 Convee products", async () => {
   }
 });
 
-test("generated visual assets exist on disk", async () => {
+test("generated visual assets exist on disk and OG image stays lightweight", async () => {
   for (const asset of [
-    "assets/og-image.png",
+    "assets/og-image.jpg",
     "assets/images/hero.jpg",
     "assets/images/pillar-saas.jpg",
     "assets/images/pillar-puzzles.jpg",
@@ -62,6 +63,8 @@ test("generated visual assets exist on disk", async () => {
   ]) {
     await access(new URL(`../${asset}`, import.meta.url));
   }
+  const ogStats = await stat(new URL("../assets/og-image.jpg", import.meta.url));
+  assert.ok(ogStats.size < 220 * 1024, `expected og-image.jpg < 220 KB, got ${ogStats.size} bytes`);
 });
 
 test("crawl controls expose only canonical convee.cn URLs", async () => {

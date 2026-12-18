@@ -1,5 +1,8 @@
 const I18N = {
   zh: {
+    page_title: "Convee｜独立 Web 工具、SaaS 与益智游戏工作室",
+    meta_description:
+      "Convee 独立 Web 工具工作室官网与产品导航：汇聚 AngleCue、DTCShield、Chaoschemy、Name Tracing Sheets、Winter Arc Contract、Challenge Contract 与 Listvaro 七款免注册即用产品。",
     nav_products: "产品矩阵",
     nav_pillars: "三条产品线",
     nav_oss: "开源与归档",
@@ -63,6 +66,9 @@ const I18N = {
     footer_note: "专注独立 Web 工具、SaaS 与浏览器益智体验。所有产品均支持免登录首屏试用。",
   },
   en: {
+    page_title: "Convee | Independent Web Tools, SaaS & Puzzle Studio",
+    meta_description:
+      "Convee independent web tool studio hub & 7-product directory: AngleCue, DTCShield, Chaoschemy, Name Tracing Sheets, Winter Arc Contract, Challenge Contract, and Listvaro.",
     nav_products: "Products",
     nav_pillars: "Pillars",
     nav_oss: "Open Source",
@@ -157,6 +163,11 @@ function applyLang(lang) {
   currentLang = lang === "en" ? "en" : "zh";
   const dict = I18N[currentLang];
   document.documentElement.lang = currentLang === "en" ? "en" : "zh-CN";
+  if (dict.page_title) document.title = dict.page_title;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc && dict.meta_description) {
+    metaDesc.setAttribute("content", dict.meta_description);
+  }
   for (const el of document.querySelectorAll("[data-i18n]")) {
     const key = el.getAttribute("data-i18n");
     if (key && dict[key]) el.textContent = dict[key];
